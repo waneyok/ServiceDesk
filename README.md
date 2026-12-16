@@ -11,7 +11,7 @@
 
 ## Демонстрация
 
-<video src="video.mp4" controls>
+<video src="https://github.com/waneyok/ServiceDesk/blob/main/_video/ServiceDesk-overview.mp4" controls>
   Ваш браузер не поддерживает тег video.
 </video>
 
