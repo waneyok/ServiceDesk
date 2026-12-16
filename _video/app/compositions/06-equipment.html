@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #141414; }
+    .eq-shot { width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+
+    .eq-hud {
+      position: absolute; z-index: 14; display: flex; gap: 14px; align-items: stretch;
+    }
+    .eq-chip {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 18px 26px; border-radius: 14px;
+      background: rgba(16, 16, 17, 0.94); border: 1px solid #2c2d2e;
+    }
+    .eq-chip .k { font-size: 26px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #93969a; }
+    .eq-chip .v { font-size: 46px; font-weight: 800; letter-spacing: -0.02em; color: #fff; font-variant-numeric: tabular-nums; }
+    .eq-chip .v.green { color: #4bb34b; }
+    .eq-chip .v.blue { color: #71aaeb; }
+    .eq-chip .v.orange { color: #ffa000; }
+    .eq-chip .v.red { color: #e64646; }
+  </style>
+
+  <div id="root" data-composition-id="s-equipment" data-width="1920" data-height="1080">
+    <div class="eq-layer" id="layer">
+      <img class="shot eq-shot" id="shot" src="assets/img/equipment.png" alt="" />
+
+      <div class="eq-hud" id="hud" style="left: 96px; top: 78px;">
+        <span class="eq-chip"><span class="k">Всего</span><span class="v">7</span></span>
+        <span class="eq-chip"><span class="k">В работе</span><span class="v green">4</span></span>
+        <span class="eq-chip"><span class="k">На складе</span><span class="v blue">2</span></span>
+        <span class="eq-chip"><span class="k">В ремонте</span><span class="v orange">1</span></span>
+        <span class="eq-chip"><span class="k">Списано</span><span class="v red">0</span></span>
+      </div>
+    </div>
+
+    <div class="vignette-bottom" id="vig"></div>
+    <div class="caption" id="cap">
+      <span class="caption-bar" id="capbar"></span>
+      <div class="caption-body">
+        <div class="caption-text" id="captext">Техника: <b>кто взял и где лежит</b></div>
+        <div class="caption-sub" id="capsub">Инвентарные номера, статусы и гарантия по каждой единице</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["s-equipment"] = tl;
+
+    // Вход: таблица оборудования выезжает снизу, как список после смены раздела
+    tl.fromTo("#shot", { y: 90, opacity: 0, scale: 1.03 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 0);
+    tl.fromTo("#hud .eq-chip", { opacity: 0, y: -20 },
+      { opacity: 1, y: 0, duration: 0.3, stagger: 0.055, ease: "power3.out" }, 0.25);
+
+    // Наезд на таблицу (строки инвентаря)
+    tl.to("#shot", { scale: 1.16, y: 62, duration: 1.7, ease: "power2.inOut" }, 0.9);
+
+    // Показать просроченную гарантию: микро-акцент на правую колонку
+    tl.to("#shot", { scale: 1.22, x: -92, y: 72, duration: 1.5, ease: "power2.inOut" }, 2.9);
+    tl.to("#hud", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 2.85);
+
+    // Титры
+    tl.fromTo("#vig", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.0);
+    tl.fromTo("#capbar", { scaleY: 0 }, { scaleY: 1, duration: 0.24, ease: "power3.out" }, 1.15);
+    tl.fromTo("#captext", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.2);
+    tl.fromTo("#capsub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 1.35);
+
+    // Выход
+    tl.to("#layer, #vig, #cap", { opacity: 0, duration: 0.28, ease: "power2.in" }, 5.1);
+  </script>
+</template>

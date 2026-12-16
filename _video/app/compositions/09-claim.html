@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #141414; }
+    .cl-bg { position: absolute; inset: 0; }
+    .cl-glow { left: 760px; top: -640px; }
+
+    .cl-head { position: absolute; left: 0; right: 0; top: 118px; text-align: center; z-index: 6; }
+    .cl-eyebrow { font-size: 30px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #3f97ff; margin-bottom: 22px; }
+    .cl-title { font-size: 92px; line-height: 1.0; font-weight: 800; letter-spacing: -0.04em; color: #fff; }
+    .cl-title b { color: #71aaeb; }
+
+    .cl-grid {
+      position: absolute; left: 96px; top: 470px; width: 1728px;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;
+    }
+    .cl-tile {
+      position: relative; overflow: hidden; border-radius: 14px;
+      border: 1px solid #2c2d2e; background: #222222; height: 236px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .cl-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cl-tile .cap {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px;
+      background: linear-gradient(to top, rgba(6, 6, 6, 0.96), transparent);
+      font-size: 28px; font-weight: 600; color: #fff; letter-spacing: 0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s-claim" data-width="1920" data-height="1080">
+    <div class="cl-bg grid-bg" id="grid"></div>
+    <div class="glow cl-glow" id="glow"></div>
+
+    <div class="cl-head">
+      <div class="cl-eyebrow" id="eyebrow">ИС «ServiceDesk»</div>
+      <div class="cl-title" id="title">Семь разделов.<br /><b>Одна система.</b></div>
+    </div>
+
+    <div class="cl-grid" id="tiles">
+      <div class="cl-tile"><img src="assets/img/dashboard.png" alt="" /><div class="cap">Дашборд</div></div>
+      <div class="cl-tile"><img src="assets/img/tickets.png" alt="" /><div class="cap">Заявки и SLA</div></div>
+      <div class="cl-tile"><img src="assets/img/equipment.png" alt="" /><div class="cap">Оборудование</div></div>
+      <div class="cl-tile"><img src="assets/img/employees.png" alt="" /><div class="cap">Сотрудники</div></div>
+      <div class="cl-tile"><img src="assets/img/command-palette.png" alt="" /><div class="cap">Команды Ctrl+K</div></div>
+      <div class="cl-tile"><img src="assets/img/audit.png" alt="" /><div class="cap">Журнал аудита</div></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["s-claim"] = tl;
+
+    // Фон
+    tl.fromTo("#grid", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#glow", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0);
+    tl.to("#grid", { x: -50, y: -40, duration: 4.5, ease: "none" }, 0.3);
+
+    // Заголовок
+    tl.fromTo("#eyebrow", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.15);
+    tl.fromTo("#title", { opacity: 0, y: 44, filter: "blur(12px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power4.out" }, 0.25);
+
+    // Плитки разделов: «раскладываются» из центра, каждая с причиной
+    tl.fromTo(".cl-tile", { opacity: 0, y: 70, scale: 0.86, rotate: function (i) { return i % 2 ? 2.2 : -2.2; } },
+      { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 0.55, stagger: 0.075, ease: "back.out(1.5)" }, 0.55);
+
+    // Пульс акцента на заголовке
+    tl.fromTo("#title b", { color: "#71aaeb" }, { color: "#ffffff", duration: 0.4, ease: "power2.inOut" }, 2.4);
+
+    // Выход: плитки улетают вверх, уступая титрам
+    tl.to(".cl-tile", { opacity: 0, y: -50, scale: 0.92, duration: 0.32, stagger: 0.03, ease: "power2.in" }, 4.99);
+    tl.to("#title, #eyebrow", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 5.0);
+    tl.to("#grid, #glow", { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.1);
+  </script>
+</template>

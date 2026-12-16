@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #141414; }
+    .pn-bg { position: absolute; inset: 0; }
+    .pn-shot { position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+    .pn-scrim {
+      position: absolute; inset: 0; z-index: 8;
+      background: rgba(6, 6, 7, 0.72);
+    }
+
+    /* Реальные фрагменты интерфейса, увеличенные до читаемого размера */
+    .pn-card {
+      position: absolute; z-index: 12; overflow: hidden; border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 50px 140px rgba(0, 0, 0, 0.8);
+      background: #1b1b1c; transform-origin: 50% 50%;
+    }
+    .pn-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .pn-card .ring { position: absolute; inset: 0; border-radius: 20px; pointer-events: none; }
+    #cardKpi { left: 128px; top: 214px; width: 900px; height: 392px; border-color: rgba(230, 70, 70, 0.8); }
+    #cardKpi .ring { box-shadow: inset 0 0 0 3px rgba(230, 70, 70, 0.55); }
+    #cardKpi img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #cardSla { left: 1088px; top: 214px; width: 720px; height: 392px; border-color: rgba(255, 160, 0, 0.7); background: #1b1b1c; }
+    #cardSla img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Подписи под карточками */
+    .pn-note {
+      position: absolute; z-index: 14; font-size: 38px; line-height: 1.25; font-weight: 600; color: #e1e3e6;
+    }
+    .pn-note b { color: #ff8a8a; font-weight: 700; }
+    .pn-note .num { font-size: 104px; font-weight: 800; letter-spacing: -0.04em; color: #e64646; line-height: 0.9; display: block; margin-bottom: 6px; }
+  </style>
+
+  <div id="root" data-composition-id="s-pain" data-width="1920" data-height="1080">
+    <div class="pn-bg" id="bg">
+      <img class="shot pn-shot" id="shot" src="assets/img/dashboard.png" alt="" />
+      <div class="pn-scrim" id="scrim"></div>
+    </div>
+
+    <!-- Реальная плитка «ПРОСРОЧЕНО SLA = 3» -->
+    <div class="pn-card" id="cardKpi">
+      <img src="assets/img/crop-kpi-sla.png" alt="" />
+      <div class="ring"></div>
+    </div>
+
+    <!-- Реальный блок «Соблюдение SLA 50%» -->
+    <div class="pn-card" id="cardSla">
+      <img src="assets/img/crop-sla-50.png" alt="" />
+    </div>
+
+    <div class="pn-note" id="noteKpi" style="left: 128px; top: 638px; width: 900px;">
+      <span class="num" id="num">3</span>
+      заявки просрочены — срок вышел
+    </div>
+
+    <div class="pn-note" id="noteSla" style="left: 1088px; top: 638px; width: 720px;">
+      <span class="num" id="num2">50%</span>
+      закрытых уложились в SLA
+    </div>
+
+    <div class="vignette-bottom" id="vig"></div>
+    <div class="caption" id="cap">
+      <span class="caption-bar" id="capbar"></span>
+      <div class="caption-body">
+        <div class="caption-text">«Сейчас разберусь» — <b>не стратегия</b></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["s-pain"] = tl;
+
+    // Фон: дашборд приближается и затемняется — вырезки становятся главными
+    tl.fromTo("#shot", { scale: 1.14, opacity: 0.5 }, { scale: 1.04, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.2);
+    tl.to("#shot", { scale: 1.12, duration: 2.6, ease: "none" }, 0.6);
+
+    // Карточки-вырезки вылетают и оседают
+    tl.fromTo("#cardKpi", { opacity: 0, y: 90, scale: 0.9, rotate: -2 },
+      { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.32);
+    tl.fromTo("#cardSla", { opacity: 0, y: 90, scale: 0.9, rotate: 2 },
+      { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.46);
+
+    // Числа — счёт
+    const c1 = { v: 0 };
+    tl.fromTo("#noteKpi", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.55);
+    tl.to(c1, {
+      v: 3, duration: 0.55, ease: "power2.out",
+      onUpdate: () => { document.getElementById("num").textContent = Math.round(c1.v); },
+      onComplete: () => { document.getElementById("num").textContent = "3"; }
+    }, 0.6);
+    tl.fromTo("#noteSla", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.72);
+
+    // Титры
+    tl.fromTo("#vig", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.6);
+    tl.fromTo("#capbar", { scaleY: 0 }, { scaleY: 1, duration: 0.24, ease: "power3.out" }, 0.75);
+    tl.fromTo("#cap .caption-text", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.8);
+
+    // Медленный наезд на обе карточки
+    tl.to("#cardKpi, #cardSla", { scale: 1.03, duration: 1.5, ease: "none" }, 1.5);
+
+    // Выход
+    tl.to("#bg, #cardKpi, #cardSla, #noteKpi, #noteSla", { opacity: 0, duration: 0.26, ease: "power2.in" }, 2.95);
+    tl.to("#vig, #cap", { opacity: 0, x: -46, duration: 0.24, ease: "power2.in" }, 2.98);
+  </script>
+</template>

@@ -1,0 +1,51 @@
+﻿15:23:29.831 STEP: hd:login
+15:23:32.220   saved login.png (1920x1080)
+15:23:32.220   [login] natural=980x640 mode=CenterCard
+15:23:32.303 STEP: hd:main-show
+15:23:34.363   main window realized: 1366x768
+15:23:34.363 STEP: hd:dashboard
+15:23:37.404   saved dashboard.png (1920x1080)
+15:23:37.404   [dashboard] natural=1366x768 mode=FillWindow
+15:23:37.475 STEP: hd:analytics
+15:23:41.160   saved dashboard-analytics.png (1920x1080)
+15:23:41.160   [dashboard-analytics] natural=1366x768 mode=FillWindow
+15:23:41.424 STEP: hd:tickets
+15:23:44.531   saved tickets.png (1920x1080)
+15:23:44.531   [tickets] natural=1366x768 mode=FillWindow
+15:23:44.531   [tickets] dataGrid=1306x491 viewport=1306x5 extent=1306x5 rows=5
+15:23:44.602 STEP: hd:tickets-filtered
+15:23:47.243   filter result: 3 из 5 записей
+15:23:48.018   saved tickets-filtered.png (1920x1080)
+15:23:48.018   [tickets-filtered] natural=1366x768 mode=FillWindow
+15:23:48.018   [tickets-filtered] dataGrid=1306x491 viewport=1306x3 extent=1306x3 rows=3
+15:23:48.089 STEP: hd:equipment
+15:23:50.934   saved equipment.png (1920x1080)
+15:23:50.934   [equipment] natural=1366x768 mode=FillWindow
+15:23:50.934   [equipment] dataGrid=1306x489 viewport=1306x7 extent=1306x7 rows=7
+15:23:51.003 STEP: hd:employees
+15:23:53.847   saved employees.png (1920x1080)
+15:23:53.847   [employees] natural=1366x768 mode=FillWindow
+15:23:53.848   [employees] dataGrid=1306x563 viewport=1306x7 extent=1306x7 rows=7
+15:23:53.925 STEP: hd:employees-compact
+15:23:56.552   sidebar collapsed=True
+15:23:57.359   saved employees-compact.png (1920x1080)
+15:23:57.359   [employees-compact] natural=1366x768 mode=FillWindow
+15:23:57.359   [employees-compact] dataGrid=1478x563 viewport=1478x7 extent=1478x7 rows=7
+15:23:57.947 STEP: hd:audit
+15:24:00.837   saved audit.png (1920x1080)
+15:24:00.837   [audit] natural=1366x768 mode=FillWindow
+15:24:00.837   [audit] dataGrid=1306x563 viewport=1306x7 extent=1306x7 rows=7
+15:24:00.902 STEP: hd:palette
+15:24:03.484   palette items: 12
+15:24:04.422   saved command-palette.png (1920x1080)
+15:24:04.423   [command-palette] natural=1366x768 mode=FillWindow
+15:24:04.703 STEP: hd:light
+15:24:07.679   theme now: light
+15:24:08.491   saved theme-light.png (1920x1080)
+15:24:08.491   [theme-light] natural=1366x768 mode=FillWindow
+15:24:09.113   theme restored: dark
+15:24:09.141 STEP: hd:ticket-editor
+15:24:11.191   saved ticket-editor.png (1920x1080)
+15:24:11.191   [ticket-editor] natural=900x720 mode=CenterCard
+15:24:11.203 STEP: hd:main-close
+15:24:11.211 OK

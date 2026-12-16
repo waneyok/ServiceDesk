@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #141414; }
+    .au-stage { position: absolute; inset: 0; overflow: hidden; }
+    .au-shot { width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+    /* Маска «прожектор» на таблице аудита: позицию двигаем только transform */
+    .au-spot {
+      position: absolute; z-index: 12; left: 480px; top: 250px; width: 900px; height: 76px;
+      border-radius: 14px; border: 2px solid rgba(0, 119, 255, 0.85);
+      box-shadow: 0 0 0 9999px rgba(6, 6, 6, 0.62), 0 0 50px rgba(0, 119, 255, 0.35);
+      transform-origin: 50% 50%;
+    }
+    .au-flash {
+      position: absolute; z-index: 15; left: 0; top: 340px; width: 1920px; height: 6px;
+      background: linear-gradient(90deg, transparent, #0077ff, transparent);
+    }
+
+    /* Мета-надпись «кто · что · когда» */
+    .au-verbs {
+      position: absolute; z-index: 20; left: 92px; top: 70px; display: flex; gap: 14px;
+    }
+    .au-verbs span {
+      padding: 16px 26px; border-radius: 12px; font-size: 32px; font-weight: 700;
+      background: rgba(16, 16, 17, 0.95); border: 1px solid #2c2d2e; color: #e1e3e6;
+    }
+    .au-verbs span b { color: #71aaeb; }
+  </style>
+
+  <div id="root" data-composition-id="s-audit" data-width="1920" data-height="1080">
+    <div class="au-stage" id="stage">
+      <img class="shot au-shot" id="shot" src="assets/img/audit.png" alt="" />
+      <div class="au-spot" id="spot"></div>
+      <div class="au-flash" id="flash"></div>
+
+      <div class="au-verbs" id="verbs">
+        <span><b>кто</b> изменил</span>
+        <span><b>что</b> и когда</span>
+        <span><b>было</b> → стало</span>
+      </div>
+    </div>
+
+    <div class="vignette-bottom" id="vig"></div>
+    <div class="caption" id="cap">
+      <span class="caption-bar" id="capbar"></span>
+      <div class="caption-body">
+        <div class="caption-text" id="captext">Каждое изменение — <b>в журнале</b></div>
+        <div class="caption-sub" id="capsub">Кто, когда и какое поле изменил · старые и новые значения</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["s-audit"] = tl;
+
+    // Вход: журнал аудита выезжает
+    tl.fromTo("#shot", { scale: 1.06, y: 40, opacity: 0 },
+      { scale: 1, y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0);
+
+    // Камера идёт по строкам журнала; прожектор двигается только transform-ом
+    tl.fromTo("#spot", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.5);
+    tl.to("#shot", { scale: 1.16, y: 26, duration: 1.5, ease: "power2.inOut" }, 1.2);
+    tl.to("#spot", { y: 80, duration: 0.55, ease: "power2.inOut" }, 1.6);
+    tl.to("#shot", { scale: 1.24, x: -40, y: 48, duration: 1.5, ease: "power2.inOut" }, 3.0);
+    tl.to("#spot", { y: 160, x: -80, scaleX: 1.16, duration: 0.6, ease: "power2.inOut" }, 3.0);
+
+    // «Промотка» строк: вспышка-сканер
+    tl.fromTo("#flash", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.14, ease: "power1.in" }, 4.5);
+    tl.to("#flash", { y: 300, duration: 0.5, ease: "power2.inOut" }, 4.64);
+    tl.to("#flash", { opacity: 0, duration: 0.2, ease: "power1.out" }, 5.1);
+
+    // Финальный наезд на колонки «Было → Стало»
+    tl.to("#shot", { scale: 1.32, x: -150, y: 90, duration: 1.6, ease: "power2.inOut" }, 5.7);
+    tl.to("#spot", { y: 40, x: -90, scaleX: 1.0, scaleY: 4.4, duration: 0.7, ease: "power2.inOut" }, 5.9);
+
+    // Вербы
+    tl.fromTo("#verbs span", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.12, ease: "power3.out" }, 0.5);
+    tl.to("#verbs", { opacity: 0, y: -14, duration: 0.24, ease: "power2.in" }, 5.6);
+
+    // Титры
+    tl.fromTo("#vig", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.6);
+    tl.fromTo("#capbar", { scaleY: 0 }, { scaleY: 1, duration: 0.24, ease: "power3.out" }, 0.75);
+    tl.fromTo("#captext", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.8);
+    tl.fromTo("#capsub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.95);
+
+    // Выход
+    tl.to("#stage, #vig, #cap", { opacity: 0, duration: 0.3, ease: "power2.in" }, 8.32);
+  </script>
+</template>

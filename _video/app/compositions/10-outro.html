@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #141414; }
+    .ot-bg { position: absolute; inset: 0; }
+    .ot-glow { left: 660px; top: -700px; width: 1200px; height: 1200px; }
+
+    .ot-center {
+      position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 6;
+    }
+    .ot-mark {
+      position: relative; width: 156px; height: 156px; border-radius: 38px; overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 119, 255, 0.35); background: #141414;
+    }
+    .ot-mark img { width: 100%; height: 100%; display: block; }
+    .ot-fill {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
+      background: #0077ff; transform-origin: 50% 100%;
+    }
+    .ot-word {
+      margin-top: 40px; font-size: 92px; line-height: 1; font-weight: 800;
+      letter-spacing: -0.045em; color: #fff; display: flex; align-items: baseline; gap: 22px;
+    }
+    .ot-word .bolt { width: 62px; height: 62px; border-radius: 18px; background: #0077ff; }
+    .ot-sub {
+      margin-top: 22px; font-size: 30px; font-weight: 500; color: #93969a; letter-spacing: 0.01em;
+      display: flex; gap: 16px; align-items: center;
+    }
+    .ot-sub .sep { width: 6px; height: 6px; border-radius: 50%; background: #3a3c3f; }
+
+    .ot-cta {
+      margin-top: 52px; display: flex; align-items: center; gap: 18px;
+      padding: 22px 34px; border-radius: 18px;
+      background: #0077ff; color: #fff; font-size: 34px; font-weight: 700;
+      box-shadow: 0 24px 70px rgba(0, 119, 255, 0.4);
+    }
+    .ot-cta svg { width: 32px; height: 32px; }
+    .ot-legal {
+      position: absolute; left: 0; right: 0; bottom: 52px; z-index: 8; text-align: center;
+      font-size: 28px; color: #a6a8ab; line-height: 1.45;
+    }
+    .ot-legal b { color: #d6d8da; font-weight: 600; }
+  </style>
+
+  <div id="root" data-composition-id="s-outro" data-width="1920" data-height="1080">
+    <div class="ot-bg grid-bg" id="grid"></div>
+    <div class="glow ot-glow" id="glow"></div>
+
+    <div class="ot-center">
+      <div class="ot-mark" id="mark">
+        <img src="assets/img/logo-1024.png" alt="" data-var-src="logo-src" />
+        <div class="ot-fill" id="fill"></div>
+      </div>
+      <div class="ot-word" id="word">ServiceDesk</div>
+      <div class="ot-sub" id="sub"><span>ITSM</span><span class="sep"></span><span>Заявки</span><span class="sep"></span><span>Оборудование</span><span class="sep"></span><span>Аудит</span></div>
+      <div class="ot-cta" id="cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" />
+        </svg>
+        <span>Релиз — в разделе Releases</span>
+      </div>
+    </div>
+
+    <div class="ot-legal" id="legal">
+      © 2026 ПАО «Ростелеком» · ИС «ServiceDesk»<br />
+      Музыка: <b>«Move Forward» Kevin MacLeod (incompetech.com)</b>, лицензия CC BY 4.0
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["s-outro"] = tl;
+
+    tl.fromTo("#grid", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0);
+    tl.fromTo("#glow", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 0);
+
+    // Знак проявляется, затем по нему проходит заливка
+    tl.fromTo("#mark", { opacity: 0, scale: 0.86, y: 26 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.15);
+
+    // Вордмарк выезжает справа, удерживается неподвижно
+    tl.fromTo("#word", { opacity: 0, x: -40, filter: "blur(12px)" },
+      { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.5, ease: "power4.out" }, 0.4);
+    tl.fromTo("#sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.62);
+
+    // CTA
+    tl.fromTo("#cta", { opacity: 0, y: 26, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, 0.95);
+
+    // Финальная синяя заливка знака (акцент «приходит» в последние 30% кадра)
+    tl.fromTo("#fill", { scaleY: 0, opacity: 0.9 }, { scaleY: 1, opacity: 0.35, duration: 0.7, ease: "power2.inOut" }, 1.9);
+
+    tl.fromTo("#legal", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.4);
+
+    // Медленный уход одной камеры в конце — чтобы кадр не умер, но и не суетился
+    tl.to(".ot-center", { scale: 1.03, duration: 3.2, ease: "none" }, 1.9);
+  </script>
+</template>

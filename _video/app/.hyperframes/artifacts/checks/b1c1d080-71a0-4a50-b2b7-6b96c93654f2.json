@@ -1,0 +1,1646 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 4,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#shot\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#shot",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\01-hook.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.12s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#card\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#card",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\03-reveal.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.7s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#shotB\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#shotB",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\05-tickets.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#captext\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#captext",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\07-more.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.45s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#capsub\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#capsub",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\07-more.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.6s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#cutter\" uses motion that snaps to integer device pixels: left. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#cutter",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\07-more.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "replace left with the transform equivalent (x), e.g. tl.fromTo(\"#cutter\", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#shot\" for scale, y between 2.20s and 2.30s.",
+        "selector": "#shot",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\08-audit.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#spot\" uses motion that snaps to integer device pixels: top. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#spot",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\08-audit.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "replace top with the transform equivalent (y), e.g. tl.fromTo(\"#spot\", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#spot\" uses motion that snaps to integer device pixels: top, left. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#spot",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\08-audit.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "replace top/left with the transform equivalent (y, x), e.g. tl.fromTo(\"#spot\", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#flash\" uses motion that snaps to integer device pixels: top. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#flash",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Administrator\\Desktop\\ServiceDesk\\_video\\app\\compositions\\08-audit.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "replace top with the transform equivalent (y), e.g. tl.fromTo(\"#flash\", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed."
+      }
+    ],
+    "filesScanned": 11
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 8,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 56.667,
+        "selector": "#s-outro > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 660,
+          "top": -700,
+          "right": 1860,
+          "bottom": 500,
+          "width": 1200,
+          "height": 1200
+        },
+        "containerSelector": "#s-outro > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 700
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/10-outro.html",
+        "bbox": {
+          "x": 660,
+          "y": -700,
+          "width": 1200,
+          "height": 1200
+        },
+        "firstSeen": 56.667,
+        "lastSeen": 59.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          56.667,
+          59.967
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 59.967,
+        "selector": "div.ot-center",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -28.8,
+          "top": -16.2,
+          "right": 1948.8,
+          "bottom": 1096.2,
+          "width": 1977.6,
+          "height": 1112.4
+        },
+        "containerSelector": "#s-outro > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 28.8,
+          "right": 28.8,
+          "top": 16.2,
+          "bottom": 16.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/10-outro.html",
+        "bbox": {
+          "x": -28.8,
+          "y": -16.2,
+          "width": 1977.6,
+          "height": 1112.4
+        },
+        "firstSeen": 56.667,
+        "lastSeen": 59.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          56.667,
+          59.967
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10,
+        "selector": "#s-reveal > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -82.75,
+          "top": -55.17,
+          "right": 1837.25,
+          "bottom": 1024.83,
+          "width": 1920,
+          "height": 1080
+        },
+        "containerSelector": "#s-reveal > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 82.75,
+          "top": 55.17
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/03-reveal.html",
+        "bbox": {
+          "x": -82.75,
+          "y": -55.17,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 10,
+        "lastSeen": 10,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10,
+        "selector": "#s-reveal > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -455,
+          "top": -595,
+          "right": 1015,
+          "bottom": 875,
+          "width": 1470,
+          "height": 1470
+        },
+        "containerSelector": "#s-reveal > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 455,
+          "top": 595
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/03-reveal.html",
+        "bbox": {
+          "x": -455,
+          "y": -595,
+          "width": 1470,
+          "height": 1470
+        },
+        "firstSeen": 10,
+        "lastSeen": 10,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10,
+        "selector": "#s-reveal > div:nth-of-type(1) > div:nth-of-type(4) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 473,
+          "top": 72.32,
+          "right": 2124,
+          "bottom": 1001.01,
+          "width": 1651,
+          "height": 928.69
+        },
+        "containerSelector": "#s-reveal > div:nth-of-type(1) > div:nth-of-type(4)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 792,
+          "top": 205.32,
+          "right": 1803,
+          "bottom": 865.32,
+          "width": 1011,
+          "height": 660
+        },
+        "overflow": {
+          "left": 319,
+          "right": 321,
+          "top": 133,
+          "bottom": 135.69
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-3",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/03-reveal.html",
+        "bbox": {
+          "x": 473,
+          "y": 72.32,
+          "width": 1651,
+          "height": 928.69
+        },
+        "firstSeen": 10,
+        "lastSeen": 10,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 16.667,
+        "selector": "#s-dash > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -185.57,
+          "top": 15.76,
+          "right": 1933.92,
+          "bottom": 1207.97,
+          "width": 2119.49,
+          "height": 1192.21
+        },
+        "containerSelector": "#s-dash > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 185.57,
+          "right": 13.92,
+          "bottom": 127.97
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "shot__hf3",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/04-dashboard.html",
+        "bbox": {
+          "x": -185.57,
+          "y": 15.76,
+          "width": 2119.49,
+          "height": 1192.21
+        },
+        "firstSeen": 16.667,
+        "lastSeen": 16.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 23.333,
+        "selector": "#editorImg",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 421,
+          "top": 61,
+          "right": 1684.55,
+          "bottom": 771.75,
+          "width": 1263.55,
+          "height": 710.75
+        },
+        "containerSelector": "#editor > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 420,
+          "top": 60,
+          "right": 1500,
+          "bottom": 1020,
+          "width": 1080,
+          "height": 960
+        },
+        "overflow": {
+          "right": 184.55
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "editorImg",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/05-tickets.html",
+        "bbox": {
+          "x": 421,
+          "y": 61,
+          "width": 1263.55,
+          "height": 710.75
+        },
+        "firstSeen": 23.333,
+        "lastSeen": 23.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 43.333,
+        "selector": "#s-audit > div:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -270.68,
+          "top": -81.58,
+          "right": 2110.31,
+          "bottom": 1257.72,
+          "width": 2380.99,
+          "height": 1339.31
+        },
+        "containerSelector": "#s-audit > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 270.68,
+          "right": 190.31,
+          "top": 81.58,
+          "bottom": 177.72
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "shot__hf5",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/08-audit.html",
+        "bbox": {
+          "x": -270.68,
+          "y": -81.58,
+          "width": 2380.99,
+          "height": 1339.31
+        },
+        "firstSeen": 43.333,
+        "lastSeen": 43.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 50,
+        "selector": "#s-claim > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -29.78,
+          "top": -23.82,
+          "right": 1890.22,
+          "bottom": 1056.18,
+          "width": 1920,
+          "height": 1080
+        },
+        "containerSelector": "#s-claim > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 29.78,
+          "top": 23.82
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/09-claim.html",
+        "bbox": {
+          "x": -29.78,
+          "y": -23.82,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 50,
+        "lastSeen": 50,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          50
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 50,
+        "selector": "#s-claim > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 760,
+          "top": -640,
+          "right": 2160,
+          "bottom": 760,
+          "width": 1400,
+          "height": 1400
+        },
+        "containerSelector": "#s-claim > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 240,
+          "top": 640
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/09-claim.html",
+        "bbox": {
+          "x": 760,
+          "y": -640,
+          "width": 1400,
+          "height": 1400
+        },
+        "firstSeen": 50,
+        "lastSeen": 50,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          50
+        ]
+      }
+    ],
+    "duration": 60,
+    "samples": [
+      3.333,
+      10,
+      16.667,
+      23.333,
+      30,
+      36.667,
+      43.333,
+      50,
+      56.667,
+      59.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 10,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.88:1; WCAG AA requires 4.5:1.",
+        "text": "© 2026 ПАО «Ростелеком» · ИС «ServiceDesk»\n      М",
+        "fg": "rgb(93,95,98)",
+        "bg": "rgb(20,20,20)",
+        "ratio": 2.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(124,126,128)",
+        "large": false,
+        "selector": "#legal",
+        "dataAttributes": {},
+        "sourceFile": "compositions/10-outro.html",
+        "bbox": {
+          "x": 558.09375,
+          "y": 965,
+          "width": 803.796875,
+          "height": 54
+        },
+        "time": 56.667,
+        "times": [
+          56.667
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      3.333,
+      16.667,
+      30,
+      43.333,
+      56.667
+    ],
+    "checked": 28,
+    "passed": 27
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 13,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"Просрочено\" at 23 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Просрочено",
+        "selector": "#tag > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/01-hook.html",
+        "bbox": {
+          "x": 21.21,
+          "y": 15.59,
+          "width": 142.11,
+          "height": 27.72
+        },
+        "time": 0.5,
+        "times": [
+          0.5,
+          0.5,
+          1.75
+        ],
+        "fontPx": 22.77,
+        "floorPx": 28,
+        "seconds": 0.875,
+        "elements": [
+          {
+            "selector": "#tag > span:nth-of-type(1)",
+            "text": "Просрочено",
+            "fontPx": 22.77,
+            "time": 0.5,
+            "seconds": 0.875
+          },
+          {
+            "selector": "#tag > span:nth-of-type(2)",
+            "text": "· 3 из 5",
+            "fontPx": 22.77,
+            "time": 0.5,
+            "seconds": 0.875
+          },
+          {
+            "selector": "#s-hook > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Реальный список обращений · срок SLA истёк",
+            "fontPx": 27,
+            "time": 1.75,
+            "seconds": 1.5
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Реальный список обращений · срок SLA истёк\" (6 words) is on screen 1.50 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Реальный список обращений · срок SLA истёк",
+        "selector": "#s-hook > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/01-hook.html",
+        "bbox": {
+          "x": 126,
+          "y": 963.43,
+          "width": 621.38,
+          "height": 33
+        },
+        "time": 1.672,
+        "words": 6,
+        "seconds": 1.5,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 1.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.75,
+            "opacity": 0.9,
+            "heightPx": 33
+          },
+          {
+            "time": 1.875,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 2,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 2.125,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 2.75,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 2.875,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 3,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 3.125,
+            "opacity": 0.88,
+            "heightPx": 33
+          },
+          {
+            "time": 3.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.5,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"SLA уже нарушен\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "SLA уже нарушен",
+        "selector": "div.pn-bad-t",
+        "dataAttributes": {},
+        "sourceFile": "compositions/02-pain.html",
+        "bbox": {
+          "x": 190.05,
+          "y": 88.95,
+          "width": 202.63,
+          "height": 20.58
+        },
+        "time": 3.5,
+        "times": [
+          3.5,
+          3.5,
+          3.5
+        ],
+        "fontPx": 17.63,
+        "floorPx": 28,
+        "seconds": 2.875,
+        "elements": [
+          {
+            "selector": "div.pn-bad-t",
+            "text": "SLA уже нарушен",
+            "fontPx": 17.63,
+            "time": 3.5,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.pn-bad-b",
+            "text": "3 просроченные заявки · соблюдение SLA",
+            "fontPx": 23.51,
+            "time": 3.5,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.pn-bad-b > b:nth-of-type(1)",
+            "text": "50%",
+            "fontPx": 23.51,
+            "time": 3.5,
+            "seconds": 2.875
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Enterprise ITSM\" renders at 20 px for 3.50 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Enterprise ITSM",
+        "selector": "#left > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/03-reveal.html",
+        "bbox": {
+          "x": 116,
+          "y": 387.37,
+          "width": 232.31,
+          "height": 24
+        },
+        "time": 7,
+        "times": [
+          7
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 3.5,
+        "elements": [
+          {
+            "selector": "#left > div:nth-of-type(1)",
+            "text": "Enterprise ITSM",
+            "fontPx": 20,
+            "time": 7,
+            "seconds": 3.5
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Заявки, сроки SLA, техника, сотрудники и аудит — в одном ...\" (15 words) is on screen 2.87 s (±0.01 s), under its 3.75 s floor: hold it about 0.5 s + 0.3 s a word (5.00 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Заявки, сроки SLA, техника, сотрудники и аудит — в одном окне, а не в пяти таблицах.",
+        "selector": "#line",
+        "dataAttributes": {},
+        "sourceFile": "compositions/03-reveal.html",
+        "bbox": {
+          "x": 116,
+          "y": 619.46,
+          "width": 487.48,
+          "height": 124.75
+        },
+        "time": 7.57,
+        "words": 15,
+        "seconds": 2.867,
+        "floorSeconds": 3.75,
+        "measured": [
+          {
+            "time": 7.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.5,
+            "opacity": 0.1,
+            "heightPx": 125
+          },
+          {
+            "time": 7.625,
+            "opacity": 0.72,
+            "heightPx": 125
+          },
+          {
+            "time": 7.75,
+            "opacity": 0.98,
+            "heightPx": 125
+          },
+          {
+            "time": 7.875,
+            "opacity": 1,
+            "heightPx": 125
+          },
+          {
+            "time": 8,
+            "opacity": 1,
+            "heightPx": 125
+          },
+          {
+            "time": 10,
+            "opacity": 1,
+            "heightPx": 125
+          },
+          {
+            "time": 10.125,
+            "opacity": 1,
+            "heightPx": 125
+          },
+          {
+            "time": 10.25,
+            "opacity": 0.96,
+            "heightPx": 125
+          },
+          {
+            "time": 10.375,
+            "opacity": 0.71,
+            "heightPx": 125
+          },
+          {
+            "time": 10.5,
+            "opacity": 0.07,
+            "heightPx": 125
+          },
+          {
+            "time": 10.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"Картина дня\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Картина дня",
+        "selector": "div.db-verdict-t",
+        "dataAttributes": {},
+        "sourceFile": "compositions/04-dashboard.html",
+        "bbox": {
+          "x": 151,
+          "y": 107.76,
+          "width": 155.64,
+          "height": 21
+        },
+        "time": 11.25,
+        "times": [
+          11.25,
+          11.25,
+          11.25,
+          13
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 6.625,
+        "elements": [
+          {
+            "selector": "div.db-verdict-t",
+            "text": "Картина дня",
+            "fontPx": 18,
+            "time": 11.25,
+            "seconds": 6.625
+          },
+          {
+            "selector": "div.db-verdict-b",
+            "text": "5 заявок · 3 просрочены · соблюдение SLA",
+            "fontPx": 23,
+            "time": 11.25,
+            "seconds": 6.625
+          },
+          {
+            "selector": "div.db-verdict-b > b:nth-of-type(1)",
+            "text": "50%",
+            "fontPx": 23,
+            "time": 11.25,
+            "seconds": 6.625
+          },
+          {
+            "selector": "#s-dash > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Заявки, SLA, инвентарь и сотрудники — сводная картина за день",
+            "fontPx": 27,
+            "time": 13,
+            "seconds": 4.875
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"3\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "3",
+        "selector": "#chipOver > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/05-tickets.html",
+        "bbox": {
+          "x": 666.34,
+          "y": 89.14,
+          "width": 11.63,
+          "height": 21
+        },
+        "time": 18.125,
+        "times": [
+          18.125,
+          18.125,
+          18.125,
+          18.125,
+          21.375,
+          21.375,
+          21.375
+        ],
+        "fontPx": 17.93,
+        "floorPx": 28,
+        "seconds": 2.625,
+        "elements": [
+          {
+            "selector": "#chipOver > span:nth-of-type(2)",
+            "text": "3",
+            "fontPx": 17.93,
+            "time": 18.125,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#chipAll > span:nth-of-type(2)",
+            "text": "5",
+            "fontPx": 18,
+            "time": 18.125,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#badge > span:nth-of-type(1)",
+            "text": "SD-00003 · Критический",
+            "fontPx": 21.65,
+            "time": 21.375,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#badge > span:nth-of-type(2)",
+            "text": "· Закрыта",
+            "fontPx": 21.65,
+            "time": 21.375,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#chipOver",
+            "text": "Только просроченные",
+            "fontPx": 21.91,
+            "time": 18.125,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#chipAll",
+            "text": "Все заявки",
+            "fontPx": 22,
+            "time": 18.125,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#s-tickets > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Новая → В работе → Ожидает → Решена → Закрыта",
+            "fontPx": 27,
+            "time": 21.375,
+            "seconds": 4.5
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"Всего\" at 15 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Всего",
+        "selector": "#hud > span:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/06-equipment.html",
+        "bbox": {
+          "x": 119,
+          "y": 92.43,
+          "width": 58.95,
+          "height": 19
+        },
+        "time": 26.375,
+        "times": [
+          26.375,
+          26.375,
+          26.375,
+          26.5,
+          26.5,
+          27.375
+        ],
+        "fontPx": 15,
+        "floorPx": 28,
+        "seconds": 2.75,
+        "elements": [
+          {
+            "selector": "#hud > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Всего",
+            "fontPx": 15,
+            "time": 26.375,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#hud > span:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "В работе",
+            "fontPx": 15,
+            "time": 26.375,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#hud > span:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "На складе",
+            "fontPx": 15,
+            "time": 26.375,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#hud > span:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "В ремонте",
+            "fontPx": 15,
+            "time": 26.5,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#hud > span:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Списано",
+            "fontPx": 15,
+            "time": 26.5,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#s-equipment > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Инвентарные номера, статусы и гарантия по каждой единице",
+            "fontPx": 27,
+            "time": 27.375,
+            "seconds": 4
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"Ctrl\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Ctrl",
+        "selector": "#kbd > kbd:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/07-more.html",
+        "bbox": {
+          "x": 37.88,
+          "y": 26.59,
+          "width": 39.79,
+          "height": 26.12
+        },
+        "time": 34,
+        "times": [
+          34,
+          34,
+          34,
+          36,
+          36.375,
+          37,
+          37
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2,
+        "elements": [
+          {
+            "selector": "#kbd > kbd:nth-of-type(1)",
+            "text": "Ctrl",
+            "fontPx": 22,
+            "time": 34,
+            "seconds": 2
+          },
+          {
+            "selector": "#kbd > kbd:nth-of-type(2)",
+            "text": "K",
+            "fontPx": 22,
+            "time": 34,
+            "seconds": 2
+          },
+          {
+            "selector": "#lblDark",
+            "text": "Тёмная тема",
+            "fontPx": 22,
+            "time": 36,
+            "seconds": 2
+          },
+          {
+            "selector": "#lblLight",
+            "text": "Светлая тема",
+            "fontPx": 22,
+            "time": 37,
+            "seconds": 1
+          },
+          {
+            "selector": "#lblLight > span:nth-of-type(1)",
+            "text": "в один клик",
+            "fontPx": 22,
+            "time": 37,
+            "seconds": 1
+          },
+          {
+            "selector": "#kbd > span:nth-of-type(2)",
+            "text": "— переход в любой раздел",
+            "fontPx": 26,
+            "time": 34,
+            "seconds": 2
+          },
+          {
+            "selector": "#s-more > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Учётные записи, подразделения и ролевая модель",
+            "fontPx": 27,
+            "time": 36.375,
+            "seconds": 2
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Переход в любой раздел и запуск действий с клавиатуры\" (9 words) is on screen 2.06 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Переход в любой раздел и запуск действий с клавиатуры",
+        "selector": "#s-more > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/07-more.html",
+        "bbox": {
+          "x": 126,
+          "y": 962.74,
+          "width": 604.95,
+          "height": 33
+        },
+        "time": 36.273,
+        "words": 9,
+        "seconds": 2.063,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 36,
+            "opacity": 0.42,
+            "heightPx": 33
+          },
+          {
+            "time": 36.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 36.25,
+            "opacity": 0.28,
+            "heightPx": 33
+          },
+          {
+            "time": 36.375,
+            "opacity": 0.95,
+            "heightPx": 33
+          },
+          {
+            "time": 36.5,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 36.625,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 36.75,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 37.875,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 38,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 38.125,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 38.25,
+            "opacity": 0.89,
+            "heightPx": 33
+          },
+          {
+            "time": 38.375,
+            "opacity": 0.14,
+            "heightPx": 33
+          },
+          {
+            "time": 38.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.625,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"изменил\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "изменил",
+        "selector": "#verbs > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/08-audit.html",
+        "bbox": {
+          "x": 150.84,
+          "y": 82.29,
+          "width": 101.97,
+          "height": 26
+        },
+        "time": 39,
+        "times": [
+          39,
+          39,
+          39.125,
+          39.125,
+          39.25,
+          39.25,
+          39.5
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 8,
+        "elements": [
+          {
+            "selector": "#verbs > span:nth-of-type(1)",
+            "text": "изменил",
+            "fontPx": 22,
+            "time": 39,
+            "seconds": 8
+          },
+          {
+            "selector": "#verbs > span:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "кто",
+            "fontPx": 22,
+            "time": 39,
+            "seconds": 8
+          },
+          {
+            "selector": "#verbs > span:nth-of-type(2)",
+            "text": "и когда",
+            "fontPx": 22,
+            "time": 39.125,
+            "seconds": 7.875
+          },
+          {
+            "selector": "#verbs > span:nth-of-type(2) > b:nth-of-type(1)",
+            "text": "что",
+            "fontPx": 22,
+            "time": 39.125,
+            "seconds": 7.875
+          },
+          {
+            "selector": "#verbs > span:nth-of-type(3)",
+            "text": "→ стало",
+            "fontPx": 22,
+            "time": 39.25,
+            "seconds": 7.75
+          },
+          {
+            "selector": "#verbs > span:nth-of-type(3) > b:nth-of-type(1)",
+            "text": "было",
+            "fontPx": 22,
+            "time": 39.25,
+            "seconds": 7.75
+          },
+          {
+            "selector": "#s-audit > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Кто, когда и какое поле изменил · старые и новые значения",
+            "fontPx": 27,
+            "time": 39.5,
+            "seconds": 7.5
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"Заявки и SLA\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Заявки и SLA",
+        "selector": "#tiles > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/09-claim.html",
+        "bbox": {
+          "x": 407.76,
+          "y": 536.13,
+          "width": 107.72,
+          "height": 20.55
+        },
+        "time": 47.75,
+        "times": [
+          47.25,
+          47.75,
+          47.75,
+          47.875,
+          48,
+          48,
+          48.125
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 4.625,
+        "elements": [
+          {
+            "selector": "#tiles > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Заявки и SLA",
+            "fontPx": 16,
+            "time": 47.75,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#tiles > div:nth-of-type(5) > div:nth-of-type(1)",
+            "text": "Команды Ctrl+K",
+            "fontPx": 16.43,
+            "time": 48,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#tiles > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Дашборд",
+            "fontPx": 16.54,
+            "time": 47.75,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#tiles > div:nth-of-type(3) > div:nth-of-type(1)",
+            "text": "Оборудование",
+            "fontPx": 16.57,
+            "time": 47.875,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#tiles > div:nth-of-type(6) > div:nth-of-type(1)",
+            "text": "Журнал аудита",
+            "fontPx": 16.63,
+            "time": 48.125,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#tiles > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "Сотрудники",
+            "fontPx": 16.9,
+            "time": 48,
+            "seconds": 4.375
+          },
+          {
+            "selector": "div.cl-head > div:nth-of-type(1)",
+            "text": "ИС «ServiceDesk» · Enterprise ITSM",
+            "fontPx": 20,
+            "time": 47.25,
+            "seconds": 5.125
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"© 2026 ПАО «Ростелеком» · ИС «Service...\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "© 2026 ПАО «Ростелеком» · ИС «ServiceDesk» Музыка: , лицензия CC BY 4.0",
+        "selector": "#legal",
+        "dataAttributes": {},
+        "sourceFile": "compositions/10-outro.html",
+        "bbox": {
+          "x": 558.09,
+          "y": 965,
+          "width": 803.8,
+          "height": 54
+        },
+        "time": 54,
+        "times": [
+          54,
+          54
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 6,
+        "elements": [
+          {
+            "selector": "#legal",
+            "text": "© 2026 ПАО «Ростелеком» · ИС «ServiceDesk» Музыка: , лицензия CC BY 4.0",
+            "fontPx": 20,
+            "time": 54,
+            "seconds": 6
+          },
+          {
+            "selector": "#legal > b:nth-of-type(1)",
+            "text": "«Move Forward» Kevin MacLeod (incompetech.com)",
+            "fontPx": 20,
+            "time": 54,
+            "seconds": 6
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 480
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_check_unavailable",
+        "severity": "info",
+        "message": "Audio was not checked: ffmpeg is required to analyze audio; run: npx hyperframes doctor",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

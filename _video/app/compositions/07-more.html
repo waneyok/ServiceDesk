@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #141414; }
+    .mr-layer { position: absolute; inset: 0; }
+    .mr-shot { position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+
+    .mr-cutter {
+      position: absolute; left: 0; top: 0; width: 6px; height: 1080px; z-index: 18;
+      background: linear-gradient(to bottom, rgba(0, 119, 255, 0), #0077ff 18%, #0077ff 82%, rgba(0, 119, 255, 0));
+      box-shadow: 0 0 40px rgba(0, 119, 255, 0.8);
+    }
+
+    .mr-label {
+      position: absolute; z-index: 20; padding: 16px 24px; border-radius: 12px;
+      background: rgba(16, 16, 17, 0.95); border: 1px solid #2c2d2e;
+      font-size: 30px; font-weight: 700; color: #fff; letter-spacing: 0.01em;
+    }
+    .mr-label span { color: #93969a; font-weight: 600; margin-left: 10px; }
+
+    /* Плашка «Ctrl+K» */
+    .mr-kbd {
+      position: absolute; z-index: 26; left: 92px; top: 74px; display: flex; align-items: center; gap: 16px;
+      padding: 16px 26px; border-radius: 16px;
+      background: rgba(10, 10, 11, 0.95); border: 1px solid #2c2d2e;
+      font-size: 32px; font-weight: 700; color: #fff;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    }
+    .mr-kbd .hint { color: #b8babd; font-weight: 600; font-size: 28px; }
+    .mr-kbd kbd {
+      font-family: "Inter", sans-serif; font-size: 30px; font-weight: 700;
+      padding: 8px 16px; border-radius: 9px; background: #222222; border: 1px solid #3a3c3f;
+      color: #e1e3e6; box-shadow: 0 2px 0 #141414;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s-more" data-width="1920" data-height="1080">
+    <div class="mr-layer" id="layer">
+      <!-- Сотрудники -->
+      <img class="shot mr-shot" id="shotEmp" src="assets/img/employees.png" alt="" />
+
+      <!-- Палитра команд -->
+      <img class="shot mr-shot" id="shotPal" src="assets/img/command-palette.png" alt="" />
+      <div class="mr-kbd" id="kbd"><kbd>Ctrl</kbd><span>+</span><kbd>K</kbd><span class="hint">— переход в любой раздел</span></div>
+
+      <!-- Светлая тема: вертикальный крой — слева тёмная, справа светлая -->
+      <img class="shot mr-shot" id="shotDark" src="assets/img/dashboard.png" alt="" />
+      <img class="shot mr-shot" id="shotLight" src="assets/img/theme-light.png" alt="" />
+      <div class="mr-cutter" id="cutter"></div>
+      <div class="mr-label" id="lblDark" style="left: 92px; top: 96px;">Тёмная тема</div>
+      <div class="mr-label" id="lblLight" style="left: 980px; top: 96px;">Светлая тема</div>
+    </div>
+
+    <div class="vignette-bottom" id="vig"></div>
+    <div class="caption" id="cap">
+      <span class="caption-bar" id="capbar"></span>
+      <div class="caption-body">
+        <div class="capgroup" id="cap1">
+          <div class="caption-text" id="captext">Сотрудники, роли и доступ</div>
+          <div class="caption-sub" id="capsub">Учётные записи, подразделения и ролевая модель</div>
+        </div>
+        <div class="capgroup" id="cap2" style="opacity: 0;">
+          <div class="caption-text sm">Командная палитра — <b>Ctrl + K</b></div>
+          <div class="caption-sub">Переход в любой раздел с клавиатуры</div>
+        </div>
+        <div class="capgroup" id="cap3" style="opacity: 0;">
+          <div class="caption-text sm">Тема — <b>в один клик</b></div>
+          <div class="caption-sub">Тёмная и светлая, без перезапуска приложения</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["s-more"] = tl;
+
+    // --- Часть 1: сотрудники (0 → 2.3) ---
+    tl.fromTo("#shotEmp", { opacity: 0, x: 60, scale: 1.03 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0);
+    tl.to("#shotEmp", { scale: 1.1, y: 20, duration: 1.6, ease: "power2.inOut" }, 0.5);
+
+    tl.fromTo("#vig", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.3);
+    tl.fromTo("#capbar", { scaleY: 0 }, { scaleY: 1, duration: 0.24, ease: "power3.out" }, 0.4);
+    tl.fromTo("#cap1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.45);
+
+    // --- Часть 2: командная палитра (2.3 → 4.5) ---
+    tl.to("#shotEmp", { opacity: 0, scale: 1.02, duration: 0.26, ease: "power2.in" }, 2.24);
+    tl.fromTo("#shotPal", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.34, ease: "power3.out" }, 2.3);
+    tl.fromTo("#kbd", { opacity: 0, y: -22, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.7)" }, 2.55);
+    tl.to("#shotPal", { scale: 1.06, y: 26, duration: 1.5, ease: "power2.inOut" }, 2.85);
+
+    tl.to("#cap1", { opacity: 0, y: -14, duration: 0.18, ease: "power2.in" }, 2.28);
+    tl.fromTo("#cap2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.52);
+
+    // --- Часть 3: светлая тема (4.5 → 7.03) ---
+    tl.to("#shotPal, #kbd", { opacity: 0, duration: 0.26, ease: "power2.in" }, 4.5);
+    tl.fromTo("#shotDark", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.32, ease: "power3.out" }, 4.56);
+    // Светлая тема «проявляется» вертикальной шторкой справа налево
+    tl.fromTo("#shotLight", { clipPath: "inset(0% 0% 0% 100%)", immediateRender: false }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.72, ease: "power3.inOut" }, 4.95);
+    tl.fromTo("#cutter", { x: 1880, opacity: 0 }, { x: 1880, opacity: 1, duration: 0.01, immediateRender: false }, 4.94);
+    tl.to("#cutter", { x: 40, duration: 0.72, ease: "power3.inOut" }, 4.95);
+    tl.to("#cutter", { opacity: 0, duration: 0.24, ease: "power2.in" }, 5.68);
+
+    tl.fromTo("#lblDark", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 4.7);
+    tl.fromTo("#lblLight", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 5.6);
+    tl.to("#lblDark", { opacity: 0, duration: 0.2, ease: "power2.in" }, 6.45);
+    tl.to("#lblLight", { opacity: 0, duration: 0.2, ease: "power2.in" }, 6.47);
+
+    tl.to("#cap2", { opacity: 0, y: -14, duration: 0.18, ease: "power2.in" }, 4.52);
+    tl.fromTo("#cap3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.76);
+
+    // Выход
+    tl.to("#layer, #vig, #cap", { opacity: 0, duration: 0.28, ease: "power2.in" }, 6.75);
+  </script>
+</template>

@@ -1,0 +1,336 @@
+﻿<Window x:Class="ServiceDesk.Windows.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="О системе и руководство"
+        Width="680" Height="640"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        ShowInTaskbar="False" FontFamily="{StaticResource F.App}"
+        Icon="/Assets/ServiceDesk.ico"
+        UseLayoutRounding="True">
+
+    <Grid Margin="14">
+        <Border CornerRadius="14" Background="{DynamicResource B.Card}"
+                BorderBrush="{DynamicResource B.BorderStrong}" BorderThickness="1"
+                Effect="{StaticResource E.Popup}">
+            <Border CornerRadius="14" ClipToBounds="True">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- ==================== ШАПКА ==================== -->
+                    <Border Grid.Row="0" Padding="24,18" Background="{DynamicResource B.CardAlt}"
+                            BorderBrush="{DynamicResource B.Border}" BorderThickness="0,0,0,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Width="48" Height="48" CornerRadius="12"
+                                    Background="{DynamicResource B.Card}"
+                                    BorderBrush="{DynamicResource B.Border}" BorderThickness="1"
+                                    VerticalAlignment="Center">
+                                <Image Source="/Assets/ServiceDesk_256.png"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       Width="42" Height="42" Stretch="UniformToFill">
+                                    <Image.Clip>
+                                        <RectangleGeometry Rect="0,0,42,42" RadiusX="9" RadiusY="9" />
+                                    </Image.Clip>
+                                </Image>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="ИС «ServiceDesk»" Foreground="{DynamicResource B.Text}"
+                                               FontSize="18" FontWeight="Bold" />
+                                    <Border CornerRadius="6" Background="{DynamicResource B.BrandSoft}"
+                                            Padding="7,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="v1.0" FontSize="10.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource B.Accent}" />
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="Enterprise ITSM · Система технической поддержки и учёта ИТ-активов"
+                                           Foreground="{DynamicResource B.TextSecondary}"
+                                           FontSize="11.5" Margin="0,3,0,0" />
+                            </StackPanel>
+
+                            <Button Grid.Column="2" Style="{StaticResource Btn.WindowClose}" Width="32"
+                                    Height="32" VerticalAlignment="Top" Click="OnCloseClick"
+                                    ToolTip="Закрыть (Esc)">
+                                <Path Data="{StaticResource I.Close}" Width="11" Height="11" Stretch="Uniform"
+                                      Stroke="{DynamicResource B.TextSecondary}" StrokeThickness="1.8"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- ==================== ВКЛАДКИ (О СИСТЕМЕ / РУКОВОДСТВО) ==================== -->
+                    <Border Grid.Row="1" Padding="24,10" Background="{DynamicResource B.Card}"
+                            BorderBrush="{DynamicResource B.Border}" BorderThickness="0,0,0,1">
+                        <Border Background="{DynamicResource B.CardAlt}" CornerRadius="8" Padding="3"
+                                HorizontalAlignment="Left" BorderBrush="{DynamicResource B.Border}" BorderThickness="1">
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="BtnTabAbout" Content="О системе" Height="30" Padding="14,0"
+                                        FontSize="12" FontWeight="SemiBold" Cursor="Hand"
+                                        BorderThickness="0" Click="OnTabAboutClick"
+                                        Background="{DynamicResource B.Brand}" Foreground="White">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border CornerRadius="6" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                                <Button x:Name="BtnTabGuide" Content="Руководство пользователя" Height="30" Padding="14,0"
+                                        FontSize="12" FontWeight="SemiBold" Cursor="Hand"
+                                        BorderThickness="0" Click="OnTabGuideClick"
+                                        Background="Transparent" Foreground="{DynamicResource B.TextSecondary}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border CornerRadius="6" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <!-- ==================== СОДЕРЖИМОЕ ==================== -->
+                    <ScrollViewer x:Name="BodyScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                        <Grid Margin="24,18,24,14">
+
+                            <!-- ВКЛАДКА 1: О СИСТЕМЕ -->
+                            <StackPanel x:Name="PanelAbout">
+                                <TextBlock Text="НАЗНАЧЕНИЕ" Style="{StaticResource T.Caption}" Margin="0,0,0,8" />
+                                <Border CornerRadius="10" Background="{DynamicResource B.CardAlt}"
+                                        BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="16,13">
+                                    <TextBlock Style="{StaticResource T.Body}" LineHeight="20" FontSize="12.5"
+                                               Text="Автоматизация приёма, маршрутизации и контроля сроков исполнения (SLA) заявок технической поддержки, инвентаризационный учёт оборудования и оргтехники, разграничение ролей доступа и автоматическое журналирование (аудит) изменений." />
+                                </Border>
+
+                                <TextBlock Text="ТЕХНОЛОГИЧЕСКИЙ СТЕК" Style="{StaticResource T.Caption}"
+                                           Margin="0,18,0,8" />
+                                <UniformGrid Columns="3" Rows="1" Margin="0,0,-8,0">
+                                    <Border CornerRadius="10" Background="{DynamicResource B.BrandSoft}"
+                                            Padding="13,12" Margin="0,0,8,0">
+                                        <StackPanel>
+                                            <Path Data="{StaticResource I.Equipment}" Width="17" Height="17"
+                                                  Stretch="Uniform" HorizontalAlignment="Left"
+                                                  Stroke="{DynamicResource B.Accent}" StrokeThickness="1.6"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                            <TextBlock Text="C# / WPF" FontSize="11.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource B.Accent}" Margin="0,8,0,0" />
+                                            <TextBlock Text=".NET Framework 4.7.2" Style="{StaticResource T.Muted}"
+                                                       FontSize="10" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border CornerRadius="10" Background="{DynamicResource B.AccentSoft}"
+                                            Padding="13,12" Margin="0,0,8,0">
+                                        <StackPanel>
+                                            <Path Data="{StaticResource I.Database}" Width="17" Height="17"
+                                                  Stretch="Uniform" HorizontalAlignment="Left"
+                                                  Stroke="{DynamicResource B.Accent}" StrokeThickness="1.6"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                            <TextBlock Text="ADO.NET" FontSize="11.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource B.Accent}" Margin="0,8,0,0" />
+                                            <TextBlock Text="Entity Data Model" Style="{StaticResource T.Muted}"
+                                                       FontSize="10" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border CornerRadius="10" Background="{DynamicResource B.InfoSoft}"
+                                            Padding="13,12" Margin="0,0,8,0">
+                                        <StackPanel>
+                                            <Path Data="{StaticResource I.Database}" Width="17" Height="17"
+                                                  Stretch="Uniform" HorizontalAlignment="Left"
+                                                  Stroke="{DynamicResource B.Info}" StrokeThickness="1.6"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                            <TextBlock Text="MS SQL Server" FontSize="11.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource B.Info}" Margin="0,8,0,0" />
+                                            <TextBlock Text="T-SQL, триггеры, SLA" Style="{StaticResource T.Muted}"
+                                                       FontSize="10" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+
+                                <TextBlock Text="РАЗРАБОТЧИК" Style="{StaticResource T.Caption}" Margin="0,18,0,8" />
+                                <Border CornerRadius="10" Background="{DynamicResource B.CardAlt}" BorderBrush="{DynamicResource B.Border}"
+                                        BorderThickness="1" Padding="16,13">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0" Width="40" Height="40" CornerRadius="10"
+                                                Background="{DynamicResource B.Brand}" VerticalAlignment="Center">
+                                            <TextBlock Text="РИ" Foreground="White" FontSize="13" FontWeight="Bold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" Margin="13,0,8,0" VerticalAlignment="Center">
+                                            <TextBlock Text="Романов Иван" FontSize="13.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource B.Text}" />
+                                            <TextBlock Text="Senior C# / WPF разработчик"
+                                                       Style="{StaticResource T.Muted}" FontSize="11" Margin="0,2,0,0" />
+                                        </StackPanel>
+
+                                        <Border Grid.Column="2" CornerRadius="6" Background="{DynamicResource B.SuccessSoft}"
+                                                Padding="9,4" VerticalAlignment="Center">
+                                            <TextBlock Text="2026" FontSize="10.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource B.Success}" />
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <Border Margin="0,14,0,0" CornerRadius="10" Background="{DynamicResource B.CardAlt}"
+                                        BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="14,11">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Path Grid.Column="0" Data="{StaticResource I.Database}" Width="14" Height="14"
+                                              Stretch="Uniform" Stroke="{DynamicResource B.TextMuted}"
+                                              StrokeThickness="1.6" StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round" VerticalAlignment="Center" />
+                                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                            <TextBlock x:Name="TxtEndpoint" Text="—" FontSize="11"
+                                                       FontWeight="SemiBold" Foreground="{DynamicResource B.TextSecondary}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock x:Name="TxtUser" Text="—" Style="{StaticResource T.Muted}"
+                                                       FontSize="10" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- ВКЛАДКА 2: РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ -->
+                            <StackPanel x:Name="PanelGuide" Visibility="Collapsed">
+                                <TextBlock Text="1. БЫСТРЫЙ СТАРТ И НАВИГАЦИЯ" Style="{StaticResource T.Caption}" Margin="0,0,0,8" />
+                                <Border CornerRadius="10" Background="{DynamicResource B.CardAlt}"
+                                        BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="15,12" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource T.Body}" FontSize="12.5" LineHeight="19">
+                                            <Run Text="• Главная (Дашборд): " FontWeight="SemiBold" Foreground="{DynamicResource B.Text}" />
+                                            <Run Text="сводные показатели по заявкам, соблюдению SLA и оборудованию. Доступна подробная аналитика и выгрузка отчёта в CSV (Excel)." />
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource T.Body}" FontSize="12.5" LineHeight="19" Margin="0,6,0,0">
+                                            <Run Text="• Заявки: " FontWeight="SemiBold" Foreground="{DynamicResource B.Text}" />
+                                            <Run Text="приём обращений, назначение исполнителей, фильтрация по статусу и приоритету, контроль сроков исполнения." />
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource T.Body}" FontSize="12.5" LineHeight="19" Margin="0,6,0,0">
+                                            <Run Text="• Оборудование: " FontWeight="SemiBold" Foreground="{DynamicResource B.Text}" />
+                                            <Run Text="учёт техники по инвентарным номерам, привязка к сотрудникам и отслеживание статусов (В работе / На складе / В ремонте)." />
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource T.Body}" FontSize="12.5" LineHeight="19" Margin="0,6,0,0">
+                                            <Run Text="• Журнал аудита: " FontWeight="SemiBold" Foreground="{DynamicResource B.Text}" />
+                                            <Run Text="история всех изменений заявок (кто, когда и что изменил)." />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="2. ЖИЗНЕННЫЙ ЦИКЛ ЗАЯВКИ И SLA" Style="{StaticResource T.Caption}" Margin="0,0,0,8" />
+                                <Border CornerRadius="10" Background="{DynamicResource B.CardAlt}"
+                                        BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="15,12" Margin="0,0,0,14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource T.Body}" FontSize="12.5" LineHeight="19"
+                                                   Text="Маршрут обработки заявки: Новая → В работе → Ожидает → Решена → Закрыта." />
+                                        <TextBlock Style="{StaticResource T.Body}" FontSize="12.5" LineHeight="19" Margin="0,6,0,0"
+                                                   Text="Срок SLA рассчитывается от времени создания и приоритета (Критический, Высокий, Средний, Низкий). Просроченные заявки автоматически подсвечиваются красным и отображаются в блоке срочных задач и индикаторе уведомлений." />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="3. ГОРЯЧИЕ КЛАВИШИ И ИНТЕРФЕЙС" Style="{StaticResource T.Caption}" Margin="0,0,0,8" />
+                                <Border CornerRadius="10" Background="{DynamicResource B.CardAlt}"
+                                        BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="15,12" Margin="0,0,0,14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Border Grid.Row="0" Grid.Column="0" CornerRadius="4" Background="{DynamicResource B.Card}" BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="6,2" HorizontalAlignment="Left" Margin="0,0,0,8">
+                                            <TextBlock Text="Ctrl + K" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource B.Accent}" />
+                                        </Border>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Открыть командную палитру и быстрый переход" Style="{StaticResource T.Body}" FontSize="12" VerticalAlignment="Center" Margin="0,0,0,8" />
+
+                                        <Border Grid.Row="1" Grid.Column="0" CornerRadius="4" Background="{DynamicResource B.Card}" BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="6,2" HorizontalAlignment="Left" Margin="0,0,0,8">
+                                            <TextBlock Text="F5" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource B.Accent}" />
+                                        </Border>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="Перезагрузить данные текущего раздела из БД" Style="{StaticResource T.Body}" FontSize="12" VerticalAlignment="Center" Margin="0,0,0,8" />
+
+                                        <Border Grid.Row="2" Grid.Column="0" CornerRadius="4" Background="{DynamicResource B.Card}" BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="6,2" HorizontalAlignment="Left" Margin="0,0,0,8">
+                                            <TextBlock Text="Esc" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource B.Accent}" />
+                                        </Border>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="Закрыть активное диалоговое окно или палитру" Style="{StaticResource T.Body}" FontSize="12" VerticalAlignment="Center" Margin="0,0,0,8" />
+
+                                        <Border Grid.Row="3" Grid.Column="0" CornerRadius="4" Background="{DynamicResource B.Card}" BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="6,2" HorizontalAlignment="Left">
+                                            <TextBlock Text="Меню / Тема" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource B.Accent}" />
+                                        </Border>
+                                        <TextBlock Grid.Row="3" Grid.Column="1" Text="В шапке доступно сворачивание боковой панели и переключение Тёмной / Светлой темы" Style="{StaticResource T.Body}" FontSize="12" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+
+                                <TextBlock Text="4. РОЛЕВАЯ МОДЕЛЬ ДОСТУПА" Style="{StaticResource T.Caption}" Margin="0,0,0,8" />
+                                <Border CornerRadius="10" Background="{DynamicResource B.CardAlt}"
+                                        BorderBrush="{DynamicResource B.Border}" BorderThickness="1" Padding="15,12">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource T.Body}" FontSize="12" LineHeight="18">
+                                            <Run Text="• Администратор: " FontWeight="SemiBold" Foreground="{DynamicResource B.Text}" />
+                                            <Run Text="полный доступ, управление сотрудниками, категориями, ролями и аудитом." />
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource T.Body}" FontSize="12" LineHeight="18" Margin="0,4,0,0">
+                                            <Run Text="• Системный администратор: " FontWeight="SemiBold" Foreground="{DynamicResource B.Text}" />
+                                            <Run Text="работа со всеми заявками, оборудованием, категориями и журналом аудита." />
+                                        </TextBlock>
+                                        <TextBlock Style="{StaticResource T.Body}" FontSize="12" LineHeight="18" Margin="0,4,0,0">
+                                            <Run Text="• Сотрудник офиса: " FontWeight="SemiBold" Foreground="{DynamicResource B.Text}" />
+                                            <Run Text="создание и отслеживание собственных обращений." />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                        </Grid>
+                    </ScrollViewer>
+
+                    <!-- ==================== НИЖНЯЯ ПАНЕЛЬ ==================== -->
+                    <Border Grid.Row="3" Padding="24,14" Background="{DynamicResource B.Card}"
+                            BorderBrush="{DynamicResource B.Border}" BorderThickness="0,1,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="© 2026 ПАО «Ростелеком» · ServiceDesk Enterprise"
+                                       Style="{StaticResource T.Muted}" FontSize="10.5"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                       Margin="0,0,12,0" />
+                            <Button Grid.Column="1" Content="Закрыть" Style="{StaticResource Btn.Primary}"
+                                    Width="120" Click="OnCloseClick" IsDefault="True" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

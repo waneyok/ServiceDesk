@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Фон","default":"#141414"},
+    {"id":"color-accent","type":"color","label":"Акцент","default":"#0077ff"},
+    {"id":"logo-src","type":"string","label":"Логотип","default":"assets/img/logo-1024.png"}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>ServiceDesk — видео-обзор</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080">
+
+      <!-- 0.00–3.24  ХУК: реальный список заявок, три просрочки -->
+      <div id="s-hook" class="clip scene" data-composition-id="s-hook" data-composition-src="compositions/01-hook.html"
+           data-start="0" data-duration="3.24" data-track-index="0" data-width="1920" data-height="1080"></div>
+
+      <!-- 3.24–6.49  ТРЕВОГА: дашборд, просрочки и SLA 50% -->
+      <div id="s-pain" class="clip scene" data-composition-id="s-pain" data-composition-src="compositions/02-pain.html"
+           data-start="3.24" data-duration="3.25" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <!-- 6.49–10.81  ЗНАКОМСТВО: система и экран входа -->
+      <div id="s-reveal" class="clip scene" data-composition-id="s-reveal" data-composition-src="compositions/03-reveal.html"
+           data-start="6.49" data-duration="4.32" data-track-index="2" data-width="1920" data-height="1080"></div>
+
+      <!-- 10.81–17.84  ДАШБОРД -->
+      <div id="s-dash" class="clip scene" data-composition-id="s-dash" data-composition-src="compositions/04-dashboard.html"
+           data-start="10.81" data-duration="7.03" data-track-index="3" data-width="1920" data-height="1080"></div>
+
+      <!-- 17.84–25.94  ЗАЯВКИ: фильтр просроченных и карточка заявки -->
+      <div id="s-tickets" class="clip scene" data-composition-id="s-tickets" data-composition-src="compositions/05-tickets.html"
+           data-start="17.84" data-duration="8.10" data-track-index="4" data-width="1920" data-height="1080"></div>
+
+      <!-- 25.94–31.35  ОБОРУДОВАНИЕ -->
+      <div id="s-equipment" class="clip scene" data-composition-id="s-equipment" data-composition-src="compositions/06-equipment.html"
+           data-start="25.94" data-duration="5.41" data-track-index="5" data-width="1920" data-height="1080"></div>
+
+      <!-- 31.35–38.38  СОТРУДНИКИ, КОМАНДНАЯ ПАЛИТРА, СВЕТЛАЯ ТЕМА -->
+      <div id="s-more" class="clip scene" data-composition-id="s-more" data-composition-src="compositions/07-more.html"
+           data-start="31.35" data-duration="7.03" data-track-index="6" data-width="1920" data-height="1080"></div>
+
+      <!-- 38.38–47.02  ЖУРНАЛ АУДИТА -->
+      <div id="s-audit" class="clip scene" data-composition-id="s-audit" data-composition-src="compositions/08-audit.html"
+           data-start="38.38" data-duration="8.64" data-track-index="7" data-width="1920" data-height="1080"></div>
+
+      <!-- 47.02–52.43  CLAIM: семь разделов, одна система -->
+      <div id="s-claim" class="clip scene" data-composition-id="s-claim" data-composition-src="compositions/09-claim.html"
+           data-start="47.02" data-duration="5.41" data-track-index="8" data-width="1920" data-height="1080"></div>
+
+      <!-- 52.43–60.00  ТИТРЫ -->
+      <div id="s-outro" class="clip scene" data-composition-id="s-outro" data-composition-src="compositions/10-outro.html"
+           data-start="52.43" data-duration="7.57" data-track-index="9" data-width="1920" data-height="1080"></div>
+
+      <!-- Музыка: "Move Forward" Kevin MacLeod (incompetech.com), CC BY 4.0 -->
+      <audio id="bgm" class="clip" src="assets/audio/bgm60.wav" data-start="0" data-duration="60" data-track-index="20"
+             data-volume="0.9" data-fade-in="0.4" data-fade-out="2.5"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

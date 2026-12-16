@@ -1,0 +1,402 @@
+﻿<UserControl x:Class="ServiceDesk.Views.TicketsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource F.App}"
+             Background="{DynamicResource B.AppBg}">
+
+    <Grid Margin="{StaticResource P.Page}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ==================== ПАНЕЛЬ ФИЛЬТРОВ ==================== -->
+        <Border Grid.Row="0" Style="{StaticResource Card}" Padding="18,15" Margin="0,0,0,14">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MinWidth="200" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource B.BrandSoft}"
+                                VerticalAlignment="Center">
+                            <Path Data="{StaticResource I.Ticket}" Width="19" Height="19" Stretch="Uniform"
+                                  Stroke="{DynamicResource B.Accent}" StrokeThickness="1.7"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="HeaderTitle" Text="Заявки технической поддержки"
+                                       Style="{StaticResource T.H2}" FontSize="15" />
+                            <TextBlock x:Name="CountLabel" Text="0 записей"
+                                       Style="{StaticResource T.Muted}" FontSize="10.5" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="BtnCreate" Style="{StaticResource Btn.Primary}" Height="38"
+                                Padding="14,0" Margin="0,0,8,0" Click="OnCreateClick">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource I.Plus}" Width="13" Height="13" Stretch="Uniform"
+                                      Stroke="White" StrokeThickness="2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      VerticalAlignment="Center" />
+                                <TextBlock Text="Создать заявку" FontSize="12" Margin="8,0,0,0"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="BtnEdit" Style="{StaticResource Btn.Secondary}" Height="38"
+                                Padding="13,0" Margin="0,0,8,0" Click="OnEditClick">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource I.Edit}" Width="13" Height="13" Stretch="Uniform"
+                                      Stroke="{DynamicResource B.TextSecondary}" StrokeThickness="1.7"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      VerticalAlignment="Center" />
+                                <TextBlock Text="Изменить" FontSize="12" Margin="7,0,0,0"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="BtnDelete" Style="{StaticResource Btn.Danger}" Height="38"
+                                Padding="13,0" Margin="0,0,8,0" Click="OnDeleteClick">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource I.Delete}" Width="13" Height="13" Stretch="Uniform"
+                                      Stroke="{DynamicResource B.Danger}" StrokeThickness="1.7"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      VerticalAlignment="Center" />
+                                <TextBlock Text="Удалить" FontSize="12" Margin="7,0,0,0"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource Btn.Ghost}" Width="38" Height="38"
+                                Click="OnReloadClick" ToolTip="Обновить список">
+                            <Path Data="{StaticResource I.Refresh}" Width="15" Height="15" Stretch="Uniform"
+                                  Stroke="{DynamicResource B.TextSecondary}" StrokeThickness="1.7"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <Border Style="{StaticResource Sep.H}" Margin="0,14,0,13" />
+
+                <!-- Фильтры -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" MinWidth="180" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="TxtSearch" Grid.Column="0" Style="{StaticResource SearchBox}"
+                             Tag="Поиск по номеру, теме, автору, оборудованию…"
+                             TextChanged="OnFilterChanged" Margin="0,0,10,0" />
+
+                    <ComboBox x:Name="CmbStatus" Grid.Column="1" Style="{StaticResource Inp.Combo}"
+                              Width="140" Margin="0,0,8,0" Tag="Статус"
+                              SelectionChanged="OnFilterChanged" />
+
+                    <ComboBox x:Name="CmbPriority" Grid.Column="2" Style="{StaticResource Inp.Combo}"
+                              Width="140" Margin="0,0,8,0" Tag="Приоритет"
+                              SelectionChanged="OnFilterChanged" />
+
+                    <ComboBox x:Name="CmbCategory" Grid.Column="3" Style="{StaticResource Inp.Combo}"
+                              Width="180" Margin="0,0,10,0" Tag="Категория"
+                              SelectionChanged="OnFilterChanged" />
+
+                    <CheckBox x:Name="ChkOverdue" Grid.Column="4" Style="{StaticResource Inp.Check}"
+                              Content="Только просроченные" VerticalAlignment="Center"
+                              Margin="0,0,10,0" Checked="OnFilterChanged" Unchecked="OnFilterChanged" />
+
+                    <Button Grid.Column="5" Style="{StaticResource Btn.Ghost}" Height="38" Padding="12,0"
+                            Click="OnResetFiltersClick" ToolTip="Сбросить все фильтры">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource I.Filter}" Width="13" Height="13" Stretch="Uniform"
+                                  Stroke="{DynamicResource B.TextSecondary}" StrokeThickness="1.7"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  VerticalAlignment="Center" />
+                            <TextBlock Text="Сброс" FontSize="11.5" Margin="7,0,0,0"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== СВОДКА ==================== -->
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <ItemsControl x:Name="MiniStats" Grid.Column="0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="5" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardFlat}" Padding="14,10" Margin="0,0,10,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="4" CornerRadius="2" Background="{Binding Accent}"
+                                        Margin="0,1,0,0" />
+                                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                    <TextBlock Text="{Binding Title}" Style="{StaticResource T.Caption}"
+                                               FontSize="9.5" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Value}" FontSize="17" FontWeight="Bold"
+                                               Foreground="{Binding Accent}" Margin="0,1,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Grid.Column="1" Style="{StaticResource CardFlat}" Padding="12,8"
+                    VerticalAlignment="Center" Margin="6,0,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse x:Name="LiveDot" Width="7" Height="7" Fill="{DynamicResource B.Success}"
+                             VerticalAlignment="Center" />
+                    <TextBlock x:Name="TxtLastUpdate" Text="—" Style="{StaticResource T.Muted}"
+                               FontSize="10" Margin="7,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ==================== ТАБЛИЦА ==================== -->
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0" ClipToBounds="True">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DataGrid x:Name="Grid" Grid.Row="0" Style="{StaticResource Dg.Grid}"
+                          MouseDoubleClick="OnGridDoubleClick"
+                          SelectionChanged="OnGridSelectionChanged"
+                          LoadingRow="OnGridLoadingRow">
+                    <DataGrid.Columns>
+                        <!-- Номер + тема -->
+                        <DataGridTemplateColumn Header="ЗАЯВКА" Width="2.4*" MinWidth="190">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" FontSize="12.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource B.Text}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                            <TextBlock Text="{Binding TicketNumber}" FontSize="10"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource B.Accent}" />
+                                            <TextBlock Text="·" FontSize="10"
+                                                       Foreground="{DynamicResource B.BorderStrong}"
+                                                       Margin="6,0" />
+                                            <TextBlock Text="{Binding CategoryName}" FontSize="10"
+                                                       Foreground="{DynamicResource B.TextMuted}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Статус -->
+                        <DataGridTemplateColumn Header="СТАТУС" Width="104">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="7" Padding="9,4" HorizontalAlignment="Left"
+                                            Background="{Binding Status, Converter={StaticResource StatusBrush}}">
+                                        <TextBlock Text="{Binding Status}" FontSize="10.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{Binding Status, Converter={StaticResource StatusBrush}, ConverterParameter=fg}" />
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Приоритет -->
+                        <DataGridTemplateColumn Header="ПРИОРИТЕТ" Width="102">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Width="3" Height="16" CornerRadius="1.5"
+                                                Background="{Binding Priority, Converter={StaticResource PriorityBrush}, ConverterParameter=fg}"
+                                                VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Priority}" FontSize="11"
+                                                   Foreground="{Binding Priority, Converter={StaticResource PriorityBrush}, ConverterParameter=fg}"
+                                                   FontWeight="SemiBold" Margin="7,0,0,0"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Автор -->
+                        <DataGridTemplateColumn Header="АВТОР" Width="1.2*" MinWidth="112">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding AuthorShort}" FontSize="11.5"
+                                                   Foreground="{DynamicResource B.Text}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding AuthorRoom}" FontSize="9.5"
+                                                   Foreground="{DynamicResource B.TextMuted}"
+                                                   TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Исполнитель -->
+                        <DataGridTemplateColumn Header="ИСПОЛНИТЕЛЬ" Width="1.2*" MinWidth="112">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding AssigneeName}" FontSize="11.5"
+                                               Foreground="{DynamicResource B.TextSecondary}"
+                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- SLA -->
+                        <DataGridTemplateColumn Header="SLA" Width="132">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="6" Height="6" VerticalAlignment="Center">
+                                                <Ellipse.Style>
+                                                    <Style TargetType="Ellipse">
+                                                        <Setter Property="Fill" Value="{DynamicResource B.Success}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsOverdue}" Value="True">
+                                                                <Setter Property="Fill" Value="{DynamicResource B.Danger}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Решена">
+                                                                <Setter Property="Fill" Value="{DynamicResource B.TextMuted}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Закрыта">
+                                                                <Setter Property="Fill" Value="{DynamicResource B.TextMuted}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Ellipse.Style>
+                                            </Ellipse>
+                                            <TextBlock Text="{Binding SlaLeftDisplay}" FontSize="10"
+                                                       Margin="6,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{DynamicResource B.TextSecondary}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsOverdue}" Value="True">
+                                                                <Setter Property="Foreground" Value="{DynamicResource B.Danger}" />
+                                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <Border Height="3" CornerRadius="1.5" Background="{DynamicResource B.NeutralSoft}"
+                                                Margin="0,5,0,0">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="{Binding SlaStarWidth}" />
+                                                    <ColumnDefinition Width="{Binding SlaRemainderStar}" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Grid.Column="0" CornerRadius="1.5">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="{DynamicResource B.Success}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsOverdue}" Value="True">
+                                                                    <Setter Property="Background" Value="{DynamicResource B.Danger}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IsClosed}" Value="True">
+                                                                    <Setter Property="Background" Value="{DynamicResource B.BorderStrong}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Оборудование -->
+                        <DataGridTemplateColumn Header="ОБОРУДОВАНИЕ" Width="1.2*" MinWidth="106">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding EquipmentDisplay}" FontSize="11"
+                                               Foreground="{DynamicResource B.TextSecondary}"
+                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Создана -->
+                        <DataGridTemplateColumn Header="СОЗДАНА" Width="128">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CreatedDisplay}" FontSize="11"
+                                               Foreground="{DynamicResource B.TextMuted}"
+                                               VerticalAlignment="Center" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Пусто -->
+                <StackPanel x:Name="EmptyState" Grid.Row="0" VerticalAlignment="Center"
+                            HorizontalAlignment="Center" Visibility="Collapsed">
+                    <Border Width="64" Height="64" CornerRadius="20" Background="{DynamicResource B.CardAlt}"
+                            HorizontalAlignment="Center">
+                        <Path Data="{StaticResource I.Ticket}" Width="28" Height="28" Stretch="Uniform"
+                              Stroke="{DynamicResource B.BorderStrong}" StrokeThickness="1.5"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock x:Name="EmptyTitle" Text="Заявок не найдено" Style="{StaticResource T.H3}"
+                               HorizontalAlignment="Center" Margin="0,14,0,0" />
+                    <TextBlock x:Name="EmptyHint" Text="Измените параметры фильтрации или создайте новую заявку."
+                               Style="{StaticResource T.Muted}" HorizontalAlignment="Center"
+                               Margin="0,5,0,0" TextWrapping="Wrap" MaxWidth="320"
+                               TextAlignment="Center" />
+                </StackPanel>
+
+                <!-- Нижняя панель -->
+                <Border Grid.Row="1" Background="{DynamicResource B.CardAlt}" Padding="16,9"
+                        BorderBrush="{DynamicResource B.Border}" BorderThickness="0,1,0,0">
+                    <Grid>
+                        <TextBlock x:Name="FooterInfo" Text="—" Style="{StaticResource T.Muted}"
+                                   FontSize="10.5" VerticalAlignment="Center" />
+                        <TextBlock Text="Двойной щелчок по строке — редактировать заявку"
+                                   Style="{StaticResource T.Muted}" FontSize="10"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
+
+
+
