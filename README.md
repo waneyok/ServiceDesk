@@ -1,3 +1,5 @@
+
+
 # ИС «ServiceDesk» — Enterprise ITSM
 
 Современное десктопное приложение для автоматизации технической поддержки, контроля нормативов SLA, инвентарного учёта оборудования и аудита действий пользователей.
@@ -7,7 +9,7 @@
 ![Database](https://img.shields.io/badge/Database-MS%20SQL%20Server-CC2927?style=flat-square)
 ![UI](https://img.shields.io/badge/UI-VKUI%20Dark%20%2F%20Light-141414?style=flat-square)
 
----
+<!----
 
 ## Демонстрация
 
@@ -16,7 +18,7 @@
 </video>
 
 
----
+--->
 
 ## Ключевые возможности
 
